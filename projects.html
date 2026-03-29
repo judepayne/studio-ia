@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Projects | Sustainable Homes by studio-ia</title>
+  <meta name="description" content="Explore our portfolio of sustainable, low-carbon architecture projects across London and the UK.">
+  <meta property="og:title" content="Projects | Sustainable Homes by studio-ia">
+  <meta property="og:description" content="Explore our portfolio of sustainable, low-carbon architecture projects across London and the UK.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://studio-ia.com/projects.html">
+  <meta property="og:image" content="https://studio-ia.com/images/og-image.jpg">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:site_name" content="studio-ia">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <script>window.GA_MEASUREMENT_ID = '';</script>
+  <script>window.SITE_ROOT = '';</script>
+
+  <!-- Intro Quote -->
+  <section class="quote">
+    <div class="container">
+      <div class="wrap">
+        <p>Each project is a collaboration &mdash; a conversation between client, site, and craft. We work across scales, from intimate home renovations to new-build houses, always with sustainability and wellbeing at the core.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects Grid -->
+  <section class="projects-section">
+    <div class="container">
+      <div class="section-header">
+        <h1 class="section-title fz-h2">Projects</h1>
+      </div>
+
+      <!-- Category Tags -->
+      <div class="tags">
+        <button class="tag active">All</button>
+        <button class="tag" data-filter="new-build">New Build</button>
+        <button class="tag" data-filter="renovation">Renovation</button>
+        <button class="tag" data-filter="extension">Extension</button>
+        <button class="tag" data-filter="interior">Interior</button>
+      </div>
+
+      <!-- Project Cards -->
+      <div class="projects-grid">
+
+        <!-- Project 1 -->
+        <a href="projects/example-project.html" class="project-card" data-category="new-build">
+          <div class="project-card__thumbnail">
+            <div class="placeholder-image" style="width:100%;height:100%;position:absolute;top:0;left:0;">
+              Project Image
+            </div>
+            <span class="project-card__location">London</span>
+          </div>
+          <h2 class="project-card__title">Project Name</h2>
+        </a>
+
+        <!-- Project 2 -->
+        <a href="projects/example-project.html" class="project-card" data-category="renovation">
+          <div class="project-card__thumbnail">
+            <div class="placeholder-image" style="width:100%;height:100%;position:absolute;top:0;left:0;">
+              Project Image
+            </div>
+            <span class="project-card__location">London</span>
+          </div>
+          <h2 class="project-card__title">Project Name</h2>
+        </a>
+
+        <!-- Project 3 -->
+        <a href="projects/example-project.html" class="project-card" data-category="extension">
+          <div class="project-card__thumbnail">
+            <div class="placeholder-image" style="width:100%;height:100%;position:absolute;top:0;left:0;">
+              Project Image
+            </div>
+            <span class="project-card__location">London</span>
+          </div>
+          <h2 class="project-card__title">Project Name</h2>
+        </a>
+
+        <!-- Project 4 -->
+        <a href="projects/example-project.html" class="project-card" data-category="new-build">
+          <div class="project-card__thumbnail">
+            <div class="placeholder-image" style="width:100%;height:100%;position:absolute;top:0;left:0;">
+              Project Image
+            </div>
+            <span class="project-card__location">London</span>
+          </div>
+          <h2 class="project-card__title">Project Name</h2>
+        </a>
+
+        <!-- Project 5 -->
+        <a href="projects/example-project.html" class="project-card" data-category="interior">
+          <div class="project-card__thumbnail">
+            <div class="placeholder-image" style="width:100%;height:100%;position:absolute;top:0;left:0;">
+              Project Image
+            </div>
+            <span class="project-card__location">London</span>
+          </div>
+          <h2 class="project-card__title">Project Name</h2>
+        </a>
+
+        <!-- Project 6 -->
+        <a href="projects/example-project.html" class="project-card" data-category="renovation">
+          <div class="project-card__thumbnail">
+            <div class="placeholder-image" style="width:100%;height:100%;position:absolute;top:0;left:0;">
+              Project Image
+            </div>
+            <span class="project-card__location">London</span>
+          </div>
+          <h2 class="project-card__title">Project Name</h2>
+        </a>
+
+      </div>
+    </div>
+  </section>
+
+  <script src="js/components.js"></script>
+  <script>
+    // Simple category filtering
+    document.addEventListener('DOMContentLoaded', () => {
+      const tags = document.querySelectorAll('.tags .tag');
+      const cards = document.querySelectorAll('.project-card');
+
+      tags.forEach(tag => {
+        tag.addEventListener('click', () => {
+          // Update active state
+          tags.forEach(t => t.classList.remove('active'));
+          tag.classList.add('active');
+
+          const filter = tag.dataset.filter;
+
+          cards.forEach(card => {
+            if (!filter || card.dataset.category === filter) {
+              card.style.display = '';
+            } else {
+              card.style.display = 'none';
+            }
+          });
+        });
+      });
+    });
+  </script>
+</body>
+</html>
