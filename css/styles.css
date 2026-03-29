@@ -147,6 +147,10 @@ input, textarea {
   pointer-events: auto;
 }
 
+.page-projects .header.scrolled {
+  background-color: rgba(235, 197, 94, 0.95);
+}
+
 .header .wrap {
   display: flex;
   align-items: center;
@@ -469,6 +473,10 @@ input, textarea {
 /* ============================================
    Projects Grid
    ============================================ */
+.page-projects {
+  background-color: #ebc55e;
+}
+
 .projects-section {
   padding-bottom: 120px;
 }
