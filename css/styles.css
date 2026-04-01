@@ -104,7 +104,7 @@ input, textarea {
 
 /* --- Typography Scale --- */
 .fz-h1, h1 { font-size: 3.5rem; }
-.fz-h2, h2 { font-size: clamp(50px, 7vw, 106px); font-weight: 500; }
+.fz-h2, h2 { font-size: clamp(40px, 5.6vw, 85px); font-weight: 500; }
 .fz-h3, h3 { font-size: 2.625rem; }
 .fz-h4, h4 { font-size: 2.125rem; }
 .fz-h5, h5 { font-size: 1.75rem; }
