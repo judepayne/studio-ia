@@ -218,6 +218,65 @@
     update();
   }
 
+  // ─── Lightbox ───
+  function initLightbox() {
+    // Only init on project pages (pages with project image blocks)
+    const projectImages = document.querySelectorAll(
+      '.project-info__image img, .image-block img, .desc-image__image img'
+    );
+    if (!projectImages.length) return;
+
+    // Create lightbox element
+    const lightbox = document.createElement('div');
+    lightbox.className = 'lightbox';
+    lightbox.innerHTML = `
+      <div class="lightbox__close" aria-label="Close">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+          <line x1="4" y1="4" x2="20" y2="20"/>
+          <line x1="20" y1="4" x2="4" y2="20"/>
+        </svg>
+      </div>
+      <img class="lightbox__img" src="" alt="">
+    `;
+    document.body.appendChild(lightbox);
+
+    const lightboxImg = lightbox.querySelector('.lightbox__img');
+
+    function openLightbox(src, alt) {
+      lightboxImg.src = src;
+      lightboxImg.alt = alt || '';
+      lightbox.classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeLightbox() {
+      lightbox.classList.remove('active');
+      document.body.style.overflow = '';
+    }
+
+    // Click on project images to open
+    projectImages.forEach(img => {
+      img.addEventListener('click', (e) => {
+        e.preventDefault();
+        openLightbox(img.src, img.alt);
+      });
+    });
+
+    // Close on clicking backdrop or close button
+    lightbox.addEventListener('click', (e) => {
+      if (e.target === lightbox || e.target.closest('.lightbox__close')) {
+        closeLightbox();
+      }
+    });
+
+    // Close on Escape
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && lightbox.classList.contains('active')) {
+        closeLightbox();
+      }
+    });
+  }
+
   // ─── Init ───
   document.addEventListener('DOMContentLoaded', () => {
     renderHeader();
@@ -226,6 +285,7 @@
     renderFooter();
     initNav();
     initHeaderScroll();
+    initLightbox();
     renderCookieBanner();
 
     // If user previously accepted cookies, load analytics
